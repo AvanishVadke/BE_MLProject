@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space_Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary": "#2d2f42",
+            "on-error-container": "#ffdad6",
+            "secondary-fixed": "#e0e0fa",
+            "on-primary-fixed-variant": "#004395",
+            "on-surface": "#e5e2e1",
+            "on-background": "#e5e2e1",
+            "outline-variant": "#424754",
+            "on-primary": "#002e6a",
+            "error-container": "#93000a",
+            "primary-container": "#4d8eff",
+            "surface": "#131313",
+            "on-secondary-fixed-variant": "#444559",
+            "tertiary-container": "#6ba000",
+            "tertiary-fixed-dim": "#98da27",
+            "surface-dim": "#131313",
+            "on-tertiary-container": "#1c2f00",
+            "secondary": "#c4c5dd",
+            "on-secondary-fixed": "#181a2c",
+            "surface-tint": "#adc6ff",
+            "on-tertiary-fixed-variant": "#334f00",
+            "secondary-fixed-dim": "#c4c5dd",
+            "on-error": "#690005",
+            "tertiary": "#98da27",
+            "secondary-container": "#46485c",
+            "on-primary-fixed": "#001a42",
+            "on-secondary-container": "#b6b6cf",
+            "surface-container-high": "#2a2a2a",
+            "primary-fixed-dim": "#adc6ff",
+            "inverse-primary": "#005ac2",
+            "on-primary-container": "#00285d",
+            "on-tertiary-fixed": "#121f00",
+            "surface-variant": "#353534",
+            "on-surface-variant": "#c2c6d6",
+            "primary": "#adc6ff",
+            "surface-container-highest": "#353534",
+            "background": "#131313",
+            "on-tertiary": "#213600",
+            "surface-container-low": "#1c1b1b",
+            "primary-fixed": "#d8e2ff",
+            "surface-container": "#201f1f",
+            "surface-bright": "#393939",
+            "error": "#ffb4ab",
+            "inverse-surface": "#e5e2e1",
+            "tertiary-fixed": "#b2f746",
+            "surface-container-lowest": "#0e0e0e",
+            "inverse-on-surface": "#313030",
+            "outline": "#8c909f"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "fontFamily": {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Space Grotesk"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    .label-mono { font-family: 'Space Grotesk', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary/30">
+<!-- Side Navigation Shell -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-[#1c1b1b]/90 backdrop-blur-lg border-r border-white/5 shadow-[4px_0px_24px_rgba(255,255,255,0.04)] z-[60]">
+<div class="px-6 py-8">
+<h1 class="text-xl font-black text-[#adc6ff] font-headline">ADS Observatory</h1>
+<p class="text-xs text-slate-400 font-label tracking-wider uppercase mt-1">Applied Data Science</p>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="text-slate-400 py-3 px-4 flex items-center gap-3 hover:bg-[#201f1f] hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="show_chart">show_chart</span>
+<span class="font-label text-sm">Dataset Overview</span>
+</a>
+<!-- Active State Logic: Model Performance is the current page -->
+<a class="bg-[#4d8eff]/20 text-[#adc6ff] border-r-4 border-[#adc6ff] py-3 px-4 flex items-center gap-3 translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-label text-sm">Model Performance</span>
+</a>
+<a class="text-slate-400 py-3 px-4 flex items-center gap-3 hover:bg-[#201f1f] hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="ads_click">ads_click</span>
+<span class="font-label text-sm">Feature Importance</span>
+</a>
+<a class="text-slate-400 py-3 px-4 flex items-center gap-3 hover:bg-[#201f1f] hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="font-label text-sm">Detailed Analysis</span>
+</a>
+<a class="text-slate-400 py-3 px-4 flex items-center gap-3 hover:bg-[#201f1f] hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+<span class="font-label text-sm">SEO Insights</span>
+</a>
+</nav>
+<div class="p-6 border-t border-white/5 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#adc6ff]" data-icon="person">person</span>
+<span class="text-xs font-label text-slate-400">Student: J. Doe</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500" data-icon="terminal">terminal</span>
+<span class="text-xs font-label text-slate-500">v1.2.4-stable</span>
+</div>
+</div>
+</aside>
+<!-- Top AppBar Shell -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-3 bg-[#131313]/80 backdrop-blur-xl md:pl-[17rem]">
+<div class="flex items-center gap-8">
+<span class="text-lg font-bold tracking-tight text-[#adc6ff] font-headline">ADS | SEO Voice Search ML Dashboard</span>
+<div class="hidden lg:flex gap-6">
+<a class="text-slate-400 font-medium hover:bg-[#201f1f] transition-colors duration-200 px-3 py-1 rounded" href="#">Data Healthy</a>
+<a class="text-[#adc6ff] font-bold border-b-2 border-[#adc6ff] px-3 py-1" href="#">Models Trained</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined p-2 text-slate-400 hover:bg-[#201f1f] rounded-full transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined p-2 text-slate-400 hover:bg-[#201f1f] rounded-full transition-colors" data-icon="account_circle">account_circle</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="md:ml-64 pt-20 pb-12 px-8 min-h-screen">
+<!-- Sub-header -->
+<div class="mb-8">
+<div class="flex items-center gap-2 text-tertiary mb-1">
+<span class="material-symbols-outlined text-xl" data-icon="smart_toy">smart_toy</span>
+<span class="font-label text-sm tracking-widest uppercase">Benchmarking Phase 04</span>
+</div>
+<h2 class="text-3xl font-extrabold tracking-tight">🤖 Model Performance Comparison</h2>
+</div>
+<!-- Hero Card & Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+<!-- Winner Hero Card -->
+<div class="lg:col-span-8 relative overflow-hidden bg-surface-container rounded-xl group transition-all hover:ring-1 hover:ring-tertiary/30">
+<div class="absolute inset-0 bg-gradient-to-br from-tertiary/10 via-transparent to-transparent opacity-50"></div>
+<div class="relative p-8 flex flex-col md:flex-row justify-between items-end md:items-center gap-6">
+<div class="space-y-4">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-tertiary/20 text-tertiary text-xs font-label font-bold border border-tertiary/30 uppercase tracking-tighter">Current Champion</span>
+<h3 class="text-5xl font-black text-white">Random Forest</h3>
+<p class="text-on-surface-variant max-w-md text-sm leading-relaxed">The algorithm demonstrated superior handling of high-dimensional feature spaces with minimal overfitting, securing the highest predictive confidence.</p>
+<div class="flex gap-4">
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-lg font-bold text-sm hover:scale-[1.02] transition-transform flex items-center gap-2">
+                Deploy Model <span class="material-symbols-outlined text-sm" data-icon="rocket_launch">rocket_launch</span>
+</button>
+<button class="bg-surface-variant/40 backdrop-blur text-on-surface px-6 py-2 rounded-lg font-bold text-sm hover:bg-surface-variant transition-colors">Details</button>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<div class="text-7xl font-black text-tertiary font-label tracking-tighter">94.2<span class="text-3xl">%</span></div>
+<div class="text-slate-500 font-label text-xs uppercase tracking-[0.2em]">Validation Accuracy</div>
+</div>
+</div>
+</div>
+<!-- Quick Metrics Side -->
+<div class="lg:col-span-4 grid grid-rows-2 gap-6">
+<div class="bg-surface-container rounded-xl p-6 flex flex-col justify-between border border-outline-variant/10">
+<div class="flex justify-between items-start">
+<span class="font-label text-xs text-slate-400 uppercase tracking-widest">Avg Training Time</span>
+<span class="material-symbols-outlined text-primary" data-icon="timer">timer</span>
+</div>
+<div>
+<div class="text-3xl font-bold font-label">12.4<span class="text-lg text-slate-500 ml-1">sec</span></div>
+<div class="flex items-center text-tertiary text-xs gap-1 mt-1">
+<span class="material-symbols-outlined text-xs" data-icon="trending_down">trending_down</span>
+<span>12% faster than baseline</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container rounded-xl p-6 flex flex-col justify-between border border-outline-variant/10">
+<div class="flex justify-between items-start">
+<span class="font-label text-xs text-slate-400 uppercase tracking-widest">Model Complexity</span>
+<span class="material-symbols-outlined text-primary" data-icon="psychology">psychology</span>
+</div>
+<div>
+<div class="text-3xl font-bold font-label">Balanced</div>
+<div class="text-slate-500 text-xs mt-1">Optimal bias-variance tradeoff achieved</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Comparative Visuals Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+<!-- Accuracy Bar Chart -->
+<div class="bg-surface-container-low rounded-xl p-8 border border-outline-variant/5">
+<div class="flex justify-between items-end mb-10">
+<div>
+<h4 class="text-sm font-label text-slate-400 uppercase tracking-widest mb-1">Precision Benchmark</h4>
+<div class="text-xl font-bold">Accuracy Distribution</div>
+</div>
+<span class="text-xs font-label text-slate-500">0% — 100% Range</span>
+</div>
+<div class="space-y-8">
+<!-- Item 1 -->
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-label px-1">
+<span class="text-tertiary font-bold">Random Forest (Winner)</span>
+<span class="text-tertiary">94.2%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full shadow-[0_0_12px_rgba(152,218,39,0.3)]" style="width: 94.2%"></div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-label px-1">
+<span class="text-on-surface">Support Vector Machine</span>
+<span class="text-slate-400">89.5%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 89.5%"></div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-label px-1">
+<span class="text-on-surface">Logistic Regression</span>
+<span class="text-slate-400">82.1%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 82.1%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Training Time Chart -->
+<div class="bg-surface-container-low rounded-xl p-8 border border-outline-variant/5">
+<div class="flex justify-between items-end mb-10">
+<div>
+<h4 class="text-sm font-label text-slate-400 uppercase tracking-widest mb-1">Computational Load</h4>
+<div class="text-xl font-bold">Training Time (Sec)</div>
+</div>
+<span class="text-xs font-label text-slate-500">Lower is better</span>
+</div>
+<div class="flex items-end justify-around h-48 pt-4 gap-4">
+<div class="flex flex-col items-center gap-3 w-full group">
+<div class="text-xs font-label text-slate-500 group-hover:text-primary transition-colors">12.4s</div>
+<div class="w-full bg-primary/20 rounded-t-lg transition-all group-hover:bg-primary/40" style="height: 40%"></div>
+<span class="text-[10px] text-center font-label text-slate-400 leading-tight">Random<br/>Forest</span>
+</div>
+<div class="flex flex-col items-center gap-3 w-full group">
+<div class="text-xs font-label text-slate-500 group-hover:text-primary transition-colors">28.9s</div>
+<div class="w-full bg-primary/20 rounded-t-lg transition-all group-hover:bg-primary/40" style="height: 90%"></div>
+<span class="text-[10px] text-center font-label text-slate-400 leading-tight">SVM</span>
+</div>
+<div class="flex flex-col items-center gap-3 w-full group">
+<div class="text-xs font-label text-slate-500 group-hover:text-primary transition-colors">8.2s</div>
+<div class="w-full bg-primary/20 rounded-t-lg transition-all group-hover:bg-primary/40" style="height: 25%"></div>
+<span class="text-[10px] text-center font-label text-slate-400 leading-tight">Logistic<br/>Regr.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed Analysis: Leaderboard & Radar -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Performance Table -->
+<div class="lg:col-span-7 bg-surface-container rounded-xl overflow-hidden border border-outline-variant/5">
+<div class="px-6 py-5 flex justify-between items-center border-b border-white/5">
+<h3 class="font-bold">Algorithm Leaderboard</h3>
+<button class="text-xs font-label text-primary hover:underline">Export CSV</button>
+</div>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/50 text-[10px] uppercase font-label tracking-widest text-slate-500">
+<th class="px-6 py-4">Model Name</th>
+<th class="px-6 py-4">Accuracy</th>
+<th class="px-6 py-4">F1 Score</th>
+<th class="px-6 py-4">Training Time</th>
+<th class="px-6 py-4 text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5">
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="font-medium text-white">Random Forest</span>
+</div>
+</td>
+<td class="px-6 py-4 font-label text-sm">94.2%</td>
+<td class="px-6 py-4 font-label text-sm text-slate-400">0.92</td>
+<td class="px-6 py-4 font-label text-sm text-slate-400">12.4s</td>
+<td class="px-6 py-4 text-right">
+<span class="bg-tertiary/10 text-tertiary text-[10px] px-2 py-0.5 rounded font-bold">CHAMPION</span>
+</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-medium text-white">SVM</span>
+</div>
+</td>
+<td class="px-6 py-4 font-label text-sm">89.5%</td>
+<td class="px-6 py-4 font-label text-sm text-slate-400">0.88</td>
+<td class="px-6 py-4 font-label text-sm text-slate-400">28.9s</td>
+<td class="px-6 py-4 text-right">
+<span class="bg-primary/10 text-primary text-[10px] px-2 py-0.5 rounded font-bold">STABLE</span>
+</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-secondary-container"></div>
+<span class="font-medium text-white">Logistic Regression</span>
+</div>
+</td>
+<td class="px-6 py-4 font-label text-sm">82.1%</td>
+<td class="px-6 py-4 font-label text-sm text-slate-400">0.79</td>
+<td class="px-6 py-4 font-label text-sm text-slate-400">8.2s</td>
+<td class="px-6 py-4 text-right">
+<span class="bg-slate-500/10 text-slate-500 text-[10px] px-2 py-0.5 rounded font-bold">READY</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Insights & Radar Area -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<!-- Radar Visualization (Simplified Representation) -->
+<div class="bg-surface-container rounded-xl p-6 border border-outline-variant/5 flex-1 relative overflow-hidden">
+<div class="absolute inset-0 flex items-center justify-center opacity-20 pointer-events-none">
+<!-- Placeholder for a high-end radar/spider chart -->
+<svg class="w-48 h-48 text-tertiary" viewbox="0 0 100 100">
+<polygon fill="none" points="50,5 95,35 78,90 22,90 5,35" stroke="currentColor" stroke-width="0.5"></polygon>
+<polygon fill="none" opacity="0.5" points="50,20 80,42 70,78 30,78 20,42" stroke="currentColor" stroke-width="0.5"></polygon>
+<polygon fill="none" opacity="0.3" points="50,40 65,51 60,69 40,69 35,51" stroke="currentColor" stroke-width="0.5"></polygon>
+<!-- Data trace for Random Forest -->
+<polygon fill="currentColor" fill-opacity="0.4" points="50,10 88,38 72,82 28,82 12,38" stroke="currentColor" stroke-width="1"></polygon>
+</svg>
+</div>
+<div class="relative z-10 flex flex-col h-full">
+<h4 class="text-sm font-label text-slate-400 uppercase tracking-widest mb-4">Multi-Vector Analysis</h4>
+<div class="mt-auto space-y-3">
+<div class="flex justify-between items-center text-xs">
+<span class="text-slate-400">Efficiency</span>
+<span class="text-white font-bold">9/10</span>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="text-slate-400">Accuracy</span>
+<span class="text-white font-bold">9.4/10</span>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="text-slate-400">Scalability</span>
+<span class="text-white font-bold">8.5/10</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Insight Panel -->
+<div class="bg-surface-container rounded-xl p-6 border border-outline-variant/5">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-tertiary" data-icon="lightbulb">lightbulb</span>
+<h4 class="font-bold">Victory Logic Analysis</h4>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-4">
+            Random Forest emerged as the winner primarily due to its <span class="text-tertiary font-bold">ensemble learning mechanism</span> which mitigated noise in the voice-search dataset. While Logistic Regression was faster, it failed to capture the non-linear feature interactions that Random Forest identified with ease.
+          </p>
+<div class="p-3 bg-tertiary/10 rounded-lg border-l-2 border-tertiary">
+<p class="text-[10px] text-tertiary-dim leading-snug">
+<strong>Recommendation:</strong> Proceed with Random Forest for the production SEO voice-search engine to maximize query intent resolution.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Navigation Shell -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-[#1c1b1b]/95 backdrop-blur-xl z-50 flex justify-around items-center px-4 py-3 border-t border-white/5">
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined" data-icon="show_chart">show_chart</span>
+<span class="text-[10px] font-label">Data</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#adc6ff]">
+<span class="material-symbols-outlined" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="text-[10px] font-label">Models</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="text-[10px] font-label">Analysis</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="text-[10px] font-label">Profile</span>
+</button>
+</nav>
+</body></html>

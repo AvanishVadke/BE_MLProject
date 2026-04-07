@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #131313;
+            color: #e5e2e1;
+        }
+        .headline { font-family: 'Manrope', sans-serif; }
+        .label-tech { font-family: 'Space Grotesk', sans-serif; }
+        .glass-panel {
+            background: rgba(53, 53, 52, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary": "#2d2f42",
+                      "on-error-container": "#ffdad6",
+                      "secondary-fixed": "#e0e0fa",
+                      "on-primary-fixed-variant": "#004395",
+                      "on-surface": "#e5e2e1",
+                      "on-background": "#e5e2e1",
+                      "outline-variant": "#424754",
+                      "on-primary": "#002e6a",
+                      "error-container": "#93000a",
+                      "primary-container": "#4d8eff",
+                      "surface": "#131313",
+                      "on-secondary-fixed-variant": "#444559",
+                      "tertiary-container": "#6ba000",
+                      "tertiary-fixed-dim": "#98da27",
+                      "surface-dim": "#131313",
+                      "on-tertiary-container": "#1c2f00",
+                      "secondary": "#c4c5dd",
+                      "on-secondary-fixed": "#181a2c",
+                      "surface-tint": "#adc6ff",
+                      "on-tertiary-fixed-variant": "#334f00",
+                      "secondary-fixed-dim": "#c4c5dd",
+                      "on-error": "#690005",
+                      "tertiary": "#98da27",
+                      "secondary-container": "#46485c",
+                      "on-primary-fixed": "#001a42",
+                      "on-secondary-container": "#b6b6cf",
+                      "surface-container-high": "#2a2a2a",
+                      "primary-fixed-dim": "#adc6ff",
+                      "inverse-primary": "#005ac2",
+                      "on-primary-container": "#00285d",
+                      "on-tertiary-fixed": "#121f00",
+                      "surface-variant": "#353534",
+                      "on-surface-variant": "#c2c6d6",
+                      "primary": "#adc6ff",
+                      "surface-container-highest": "#353534",
+                      "background": "#131313",
+                      "on-tertiary": "#213600",
+                      "surface-container-low": "#1c1b1b",
+                      "primary-fixed": "#d8e2ff",
+                      "surface-container": "#201f1f",
+                      "surface-bright": "#393939",
+                      "error": "#ffb4ab",
+                      "inverse-surface": "#e5e2e1",
+                      "tertiary-fixed": "#b2f746",
+                      "surface-container-lowest": "#0e0e0e",
+                      "inverse-on-surface": "#313030",
+                      "outline": "#8c909f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Manrope"],
+                      "body": ["Inter"],
+                      "label": ["Space Grotesk"]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-3 bg-[#131313]/80 backdrop-blur-xl">
+<div class="text-lg font-bold tracking-tight text-[#adc6ff] headline">ADS | SEO Voice Search ML Dashboard</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-slate-400 font-medium hover:bg-[#201f1f] transition-colors duration-200 px-3 py-1 rounded" href="#">Data Healthy</a>
+<a class="text-slate-400 font-medium hover:bg-[#201f1f] transition-colors duration-200 px-3 py-1 rounded" href="#">Models Trained</a>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-primary" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-primary" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 flex flex-col bg-[#1c1b1b]/90 backdrop-blur-lg border-r border-white/5 shadow-[4px_0px_24px_rgba(255,255,255,0.04)] pt-20">
+<div class="px-6 mb-8">
+<h2 class="text-xl font-black text-[#adc6ff] headline">ADS Observatory</h2>
+<p class="text-xs text-slate-500 label-tech tracking-wider uppercase">Applied Data Science</p>
+</div>
+<nav class="flex-1 flex flex-col">
+<a class="text-slate-400 py-3 px-4 flex items-center gap-3 hover:bg-[#201f1f] hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="show_chart">show_chart</span>
+<span class="label-tech text-sm">Dataset Overview</span>
+</a>
+<a class="text-slate-400 py-3 px-4 flex items-center gap-3 hover:bg-[#201f1f] hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="label-tech text-sm">Model Performance</span>
+</a>
+<a class="text-slate-400 py-3 px-4 flex items-center gap-3 hover:bg-[#201f1f] hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="ads_click">ads_click</span>
+<span class="label-tech text-sm">Feature Importance</span>
+</a>
+<a class="text-slate-400 py-3 px-4 flex items-center gap-3 hover:bg-[#201f1f] hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="label-tech text-sm">Detailed Analysis</span>
+</a>
+<a class="bg-[#4d8eff]/20 text-[#adc6ff] border-r-4 border-[#adc6ff] py-3 px-4 flex items-center gap-3 translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="lightbulb" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<span class="label-tech text-sm">SEO Insights</span>
+</a>
+</nav>
+<div class="p-4 mt-auto space-y-2 border-t border-white/5">
+<div class="flex items-center gap-3 text-slate-500 px-2 py-1">
+<span class="material-symbols-outlined text-sm" data-icon="person">person</span>
+<span class="label-tech text-xs">Student: J. Doe</span>
+</div>
+<div class="flex items-center gap-3 text-slate-500 px-2 py-1">
+<span class="material-symbols-outlined text-sm" data-icon="terminal">terminal</span>
+<span class="label-tech text-xs">v1.2.4-stable</span>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 pt-20 px-8 pb-12">
+<!-- Sub-header -->
+<header class="mb-10">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="auto_awesome">auto_awesome</span>
+<h1 class="text-3xl font-extrabold headline text-white tracking-tight">Strategic Action Center</h1>
+</div>
+<p class="text-slate-400 flex items-center gap-2 headline font-medium">
+                💡 SEO Insights &amp; Recommendations
+            </p>
+</header>
+<!-- Hero Card: Executive Summary -->
+<section class="mb-8">
+<div class="bg-surface-container-low rounded-xl p-8 border border-outline-variant/15 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/10 to-transparent pointer-events-none"></div>
+<div class="flex flex-col md:flex-row gap-12 items-center relative z-10">
+<div class="flex-1">
+<span class="label-tech text-tertiary uppercase tracking-widest text-xs font-bold mb-4 block">Executive Summary</span>
+<h2 class="text-4xl font-extrabold headline text-white mb-4">Top-Performing Model: <span class="text-primary">XGBoost-V4</span></h2>
+<p class="text-slate-300 leading-relaxed text-lg max-w-2xl">
+                            Our recent analysis of 12.4M voice search queries identifies a significant shift toward <span class="text-tertiary font-bold italic">conversational long-tail keywords</span>. Implementation of high-intent structural markup is projected to increase organic reach by <span class="text-tertiary">24.5%</span> over the next quarter.
+                        </p>
+<div class="mt-8 flex gap-6">
+<div class="flex flex-col">
+<span class="label-tech text-slate-500 text-xs">ACCURACY SCORE</span>
+<span class="text-2xl font-bold text-white headline">98.2%</span>
+</div>
+<div class="flex flex-col border-l border-white/10 pl-6">
+<span class="label-tech text-slate-500 text-xs">SAMPLE SIZE</span>
+<span class="text-2xl font-bold text-white headline">1.2M+</span>
+</div>
+</div>
+</div>
+<div class="w-full md:w-80 h-48 rounded-lg bg-surface-container flex items-end justify-center p-4 shadow-inner">
+<img class="w-full h-full object-cover rounded opacity-80 mix-blend-screen" data-alt="A clean data visualization chart showing upward growth trends in electric blue and cyber lime on a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxWamcCxQhoQCk41fmeTWMFb4aPA1G5RiaEJTwCmftGtFxOgen2qQUxUj5sbLlbTTMCPfPU7FMW7azhc3diy7De7iqiCvKAOoQgTtr8dr-eAWBvMkXPTIiDGInAoLrb6OtXFxY-KLWoV3vX0WGxDqK9ClWHCDpHWqK8kxGgnx2JWM8QJjVzUr8w8Gi2rJUQOAmoHdeMrwZwdu8Gzu5jPq26Vxs5aJYHUkAHdlXMw6E4pl8KA8oe5yRuVtrRYY_T1U6LWYd2M4jyoW4"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Recommendation Grid -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+<!-- Left: Priority SEO Actions -->
+<div class="bg-surface-container rounded-xl p-6 border border-outline-variant/15 flex flex-col">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="edit_note">edit_note</span>
+</div>
+<h3 class="text-xl font-bold headline text-white">Priority SEO Actions</h3>
+</div>
+<div class="space-y-4 flex-1">
+<div class="p-4 rounded bg-surface-container-low hover:bg-surface-container-high transition-colors group cursor-pointer border-l-2 border-tertiary">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-bold text-white group-hover:text-tertiary transition-colors">Conversation-First Headers</h4>
+<span class="label-tech text-[10px] bg-tertiary/20 text-tertiary px-2 py-0.5 rounded">HIGH PRIORITY</span>
+</div>
+<p class="text-sm text-slate-400">Restructure H2/H3 tags to reflect common natural language questions found in voice data.</p>
+</div>
+<div class="p-4 rounded bg-surface-container-low hover:bg-surface-container-high transition-colors group cursor-pointer border-l-2 border-primary">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-bold text-white group-hover:text-primary transition-colors">Semantic Cluster Expansion</h4>
+<span class="label-tech text-[10px] bg-primary/20 text-primary px-2 py-0.5 rounded">MEDIUM IMPACT</span>
+</div>
+<p class="text-sm text-slate-400">Expand "Data Science" topics into sub-clusters including "Automated ML" and "Voice NLP".</p>
+</div>
+<div class="p-4 rounded bg-surface-container-low hover:bg-surface-container-high transition-colors group cursor-pointer border-l-2 border-slate-600">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-bold text-white">Localization Refinement</h4>
+<span class="label-tech text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded">LOW PRIORITY</span>
+</div>
+<p class="text-sm text-slate-400">Update hreflang tags to better target high-density regional traffic clusters identified in Model V4.</p>
+</div>
+</div>
+</div>
+<!-- Right: Technical Recommendations -->
+<div class="bg-surface-container rounded-xl p-6 border border-outline-variant/15">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="memory">memory</span>
+</div>
+<h3 class="text-xl font-bold headline text-white">Technical Recommendations</h3>
+</div>
+<ul class="space-y-6">
+<li class="flex gap-4">
+<span class="material-symbols-outlined text-tertiary shrink-0" data-icon="check_circle">check_circle</span>
+<div>
+<p class="text-white font-medium mb-1">JSON-LD Speakable Schema</p>
+<p class="text-sm text-slate-400">Deploy the Schema.org 'speakable' property across 42 key landing pages to optimize for Assistant and Siri discovery.</p>
+</div>
+</li>
+<li class="flex gap-4">
+<span class="material-symbols-outlined text-tertiary shrink-0" data-icon="check_circle">check_circle</span>
+<div>
+<p class="text-white font-medium mb-1">Web Vitals LCP Optimization</p>
+<p class="text-sm text-slate-400">Current LCP is 2.4s. Optimizing image delivery via WebP-2.0 could reduce this to 1.1s, boosting ranking signals.</p>
+</div>
+</li>
+<li class="flex gap-4">
+<span class="material-symbols-outlined text-tertiary shrink-0" data-icon="check_circle">check_circle</span>
+<div>
+<p class="text-white font-medium mb-1">API-Driven Dynamic Meta</p>
+<p class="text-sm text-slate-400">Implement real-time model data injection into meta-descriptions for the 'Performance metrics' category.</p>
+</div>
+</li>
+</ul>
+</div>
+</section>
+<!-- Data-Driven Drilldown (Expandable Cards) -->
+<section class="mb-8">
+<h3 class="text-xl font-bold headline text-white mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="database">database</span>
+                Critical Feature Deep-Dive
+            </h3>
+<div class="space-y-4">
+<!-- Feature 14 -->
+<div class="bg-surface-container rounded-lg border border-outline-variant/15 overflow-hidden">
+<button class="w-full flex items-center justify-between p-5 hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-6">
+<span class="label-tech text-xs text-slate-500">RANK #01</span>
+<span class="text-white font-bold headline">Feature 14: Intent Proximity Index</span>
+<div class="flex items-center gap-2">
+<div class="w-24 h-2 bg-slate-800 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[88%]"></div>
+</div>
+<span class="label-tech text-xs text-primary">88% Importance</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400" data-icon="expand_more">expand_more</span>
+</button>
+<div class="px-5 pb-5 pt-2">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+<div class="bg-surface-container-low p-4 rounded border border-white/5">
+<h5 class="label-tech text-xs text-tertiary mb-2 uppercase">Findings</h5>
+<p class="text-sm text-slate-300 italic">"Highly correlated with first-page voice snippets."</p>
+</div>
+<div class="md:col-span-2 bg-surface-container-low p-4 rounded border border-white/5">
+<h5 class="label-tech text-xs text-primary mb-2 uppercase">Recommended Strategy</h5>
+<ul class="text-sm text-slate-400 list-disc list-inside space-y-1">
+<li>Align predicate nouns with user query patterns</li>
+<li>Reduce introductory fluff by 35% in main body content</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Feature 03 -->
+<div class="bg-surface-container rounded-lg border border-outline-variant/15 overflow-hidden">
+<button class="w-full flex items-center justify-between p-5 hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-6">
+<span class="label-tech text-xs text-slate-500">RANK #02</span>
+<span class="text-white font-bold headline">Feature 03: Latent Semantic Recurrence</span>
+<div class="flex items-center gap-2">
+<div class="w-24 h-2 bg-slate-800 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[64%]"></div>
+</div>
+<span class="label-tech text-xs text-primary">64% Importance</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+<!-- More Features placeholder -->
+<div class="text-center py-2">
+<button class="text-slate-500 text-sm hover:text-white transition-colors flex items-center gap-1 mx-auto">
+<span class="material-symbols-outlined text-sm" data-icon="more_horiz">more_horiz</span>
+                        View Remaining 3 Critical Features
+                    </button>
+</div>
+</div>
+</section>
+<!-- Tracking Checklist: 3-column Next Steps -->
+<section class="bg-surface-container-high rounded-xl p-8 border border-primary/20 relative">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-tertiary" data-icon="rocket_launch">rocket_launch</span>
+<h3 class="text-2xl font-black headline text-white uppercase tracking-tighter">Strategic Next Steps</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Col 1: Monitoring -->
+<div>
+<h4 class="label-tech text-primary text-xs font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="monitoring">monitoring</span>
+                        MONITORING
+                    </h4>
+<ul class="space-y-3">
+<li class="flex items-start gap-3 text-sm text-slate-300">
+<input checked="" class="mt-0.5 rounded border-outline bg-surface-variant text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+                            Daily SERP volatility tracking
+                        </li>
+<li class="flex items-start gap-3 text-sm text-slate-300">
+<input checked="" class="mt-0.5 rounded border-outline bg-surface-variant text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+                            Voice Rank visibility audit
+                        </li>
+<li class="flex items-start gap-3 text-sm text-slate-300">
+<input class="mt-0.5 rounded border-outline bg-surface-variant text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+                            Model drift detection alert
+                        </li>
+</ul>
+</div>
+<!-- Col 2: Tools -->
+<div>
+<h4 class="label-tech text-primary text-xs font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="tools_power_drill">tools_power_drill</span>
+                        STACK/TOOLS
+                    </h4>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-variant px-3 py-1 rounded-full text-xs text-slate-300 border border-white/5">Google SC API</span>
+<span class="bg-surface-variant px-3 py-1 rounded-full text-xs text-slate-300 border border-white/5">TensorFlow Lite</span>
+<span class="bg-surface-variant px-3 py-1 rounded-full text-xs text-slate-300 border border-white/5">ADS Crawler V2</span>
+<span class="bg-surface-variant px-3 py-1 rounded-full text-xs text-slate-300 border border-white/5">Custom Schema Injector</span>
+</div>
+</div>
+<!-- Col 3: Frequency -->
+<div>
+<h4 class="label-tech text-primary text-xs font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="event_repeat">event_repeat</span>
+                        FREQUENCY
+                    </h4>
+<div class="space-y-4">
+<div class="flex justify-between items-center text-xs text-slate-400">
+<span>Deep Model Retraining</span>
+<span class="text-tertiary">Weekly</span>
+</div>
+<div class="flex justify-between items-center text-xs text-slate-400">
+<span>Technical SEO Sweep</span>
+<span class="text-tertiary">Monthly</span>
+</div>
+<div class="flex justify-between items-center text-xs text-slate-400">
+<span>Content Refresh</span>
+<span class="text-tertiary">Bi-Weekly</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-10 flex justify-end">
+<button class="bg-tertiary-container hover:bg-tertiary text-on-tertiary-container font-bold px-8 py-3 rounded-lg flex items-center gap-2 transition-all transform hover:scale-[1.02] active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+                    Apply All Recommendations
+                </button>
+</div>
+</section>
+</main>
+<!-- Contextual FAB (Only for Home/Dash, hidden here per instructions but added as ghost for structure if needed) -->
+<!-- Suppressed on SEO Insights per "Contextual FAB Suppression" rule -->
+</body></html>

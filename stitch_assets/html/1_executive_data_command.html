@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Executive Data Command | ADS Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;family=Space_Grotesk:wght@400;500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#2d2f42",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#e0e0fa",
+                        "on-primary-fixed-variant": "#004395",
+                        "on-surface": "#e5e2e1",
+                        "on-background": "#e5e2e1",
+                        "outline-variant": "#424754",
+                        "on-primary": "#002e6a",
+                        "error-container": "#93000a",
+                        "primary-container": "#4d8eff",
+                        "surface": "#131313",
+                        "on-secondary-fixed-variant": "#444559",
+                        "tertiary-container": "#6ba000",
+                        "tertiary-fixed-dim": "#98da27",
+                        "surface-dim": "#131313",
+                        "on-tertiary-container": "#1c2f00",
+                        "secondary": "#c4c5dd",
+                        "on-secondary-fixed": "#181a2c",
+                        "surface-tint": "#adc6ff",
+                        "on-tertiary-fixed-variant": "#334f00",
+                        "secondary-fixed-dim": "#c4c5dd",
+                        "on-error": "#690005",
+                        "tertiary": "#98da27",
+                        "secondary-container": "#46485c",
+                        "on-primary-fixed": "#001a42",
+                        "on-secondary-container": "#b6b6cf",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-fixed-dim": "#adc6ff",
+                        "inverse-primary": "#005ac2",
+                        "on-primary-container": "#00285d",
+                        "on-tertiary-fixed": "#121f00",
+                        "surface-variant": "#353534",
+                        "on-surface-variant": "#c2c6d6",
+                        "primary": "#adc6ff",
+                        "surface-container-highest": "#353534",
+                        "background": "#131313",
+                        "on-tertiary": "#213600",
+                        "surface-container-low": "#1c1b1b",
+                        "primary-fixed": "#d8e2ff",
+                        "surface-container": "#201f1f",
+                        "surface-bright": "#393939",
+                        "error": "#ffb4ab",
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary-fixed": "#b2f746",
+                        "surface-container-lowest": "#0e0e0e",
+                        "inverse-on-surface": "#313030",
+                        "outline": "#8c909f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(53, 53, 52, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-3 bg-[#131313]/80 backdrop-blur-xl">
+<div class="flex items-center gap-8">
+<span class="text-lg font-bold tracking-tight text-[#adc6ff] font-headline">ADS | SEO Voice Search ML Dashboard</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-400 font-medium hover:bg-[#201f1f] transition-colors duration-200 px-3 py-1 rounded" href="#">Data Healthy</a>
+<a class="text-slate-400 font-medium hover:bg-[#201f1f] transition-colors duration-200 px-3 py-1 rounded" href="#">Models Trained</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-[#201f1f] transition-colors duration-200 rounded-full">
+<span class="material-symbols-outlined text-slate-400">notifications</span>
+</button>
+<button class="p-2 hover:bg-[#201f1f] transition-colors duration-200 rounded-full">
+<span class="material-symbols-outlined text-slate-400">account_circle</span>
+</button>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="flex flex-col h-screen w-64 fixed left-0 top-0 bg-[#1c1b1b]/90 backdrop-blur-lg border-r border-white/5 shadow-[4px_0px_24px_rgba(255,255,255,0.04)] pt-16 z-40">
+<div class="px-6 py-8">
+<h1 class="text-xl font-black text-[#adc6ff] font-headline">ADS Observatory</h1>
+<p class="text-xs text-slate-500 font-label tracking-widest uppercase mt-1">Applied Data Science</p>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="bg-[#4d8eff]/20 text-[#adc6ff] border-r-4 border-[#adc6ff] py-3 px-4 flex items-center gap-3 transition-all translate-x-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">show_chart</span>
+<span class="font-label text-sm font-medium">Dataset Overview</span>
+</a>
+<a class="text-slate-400 py-3 px-4 flex items-center gap-3 hover:bg-[#201f1f] hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label text-sm font-medium">Model Performance</span>
+</a>
+<a class="text-slate-400 py-3 px-4 flex items-center gap-3 hover:bg-[#201f1f] hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined">ads_click</span>
+<span class="font-label text-sm font-medium">Feature Importance</span>
+</a>
+<a class="text-slate-400 py-3 px-4 flex items-center gap-3 hover:bg-[#201f1f] hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label text-sm font-medium">Detailed Analysis</span>
+</a>
+<a class="text-slate-400 py-3 px-4 flex items-center gap-3 hover:bg-[#201f1f] hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined">lightbulb</span>
+<span class="font-label text-sm font-medium">SEO Insights</span>
+</a>
+</nav>
+<div class="p-4 mt-auto border-t border-white/5 space-y-2">
+<div class="flex items-center gap-3 px-2 text-slate-400 py-2">
+<span class="material-symbols-outlined text-sm">person</span>
+<span class="font-label text-xs">Student: J. Doe</span>
+</div>
+<div class="flex items-center gap-3 px-2 text-slate-500 py-1">
+<span class="material-symbols-outlined text-sm">terminal</span>
+<span class="font-label text-[10px] tracking-tighter">v1.2.4-stable</span>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 pt-20 px-8 pb-12">
+<!-- Header Section -->
+<header class="mb-10 flex justify-between items-end">
+<div>
+<h2 class="text-4xl font-extrabold font-headline tracking-tight text-on-surface mb-2">Executive Data Command</h2>
+<div class="flex items-center gap-2 text-primary font-medium">
+<span class="material-symbols-outlined text-sm">analytics</span>
+<span class="font-label tracking-wide text-sm uppercase">📈 Dataset Overview</span>
+</div>
+</div>
+<!-- Data Quality Alert -->
+<div class="flex items-center gap-3 bg-tertiary-container/20 border border-tertiary/10 px-4 py-2 rounded-xl">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-tertiary text-sm font-semibold font-label">No missing values detected</span>
+</div>
+</header>
+<!-- KPI Row -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+<div class="glass-panel p-6 rounded-xl border border-white/5 shadow-sm group hover:bg-surface-container transition-all">
+<p class="text-slate-400 text-xs font-label uppercase tracking-widest mb-2">Total Samples</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-black font-label text-primary">1,452</span>
+<span class="text-tertiary text-xs font-bold">+12%</span>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-xl border border-white/5 shadow-sm group hover:bg-surface-container transition-all">
+<p class="text-slate-400 text-xs font-label uppercase tracking-widest mb-2">Features</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-black font-label text-primary">34</span>
+<span class="text-slate-500 text-xs font-medium">Dimensions</span>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-xl border border-white/5 shadow-sm group hover:bg-surface-container transition-all">
+<p class="text-slate-400 text-xs font-label uppercase tracking-widest mb-2">Classes</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-black font-label text-primary">20</span>
+<span class="text-slate-500 text-xs font-medium">(A-T)</span>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-xl border border-white/5 shadow-sm group hover:bg-surface-container transition-all">
+<p class="text-slate-400 text-xs font-label uppercase tracking-widest mb-2">Completeness</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-black font-label text-tertiary">99.4%</span>
+<span class="text-slate-500 text-xs font-medium">Integrity</span>
+</div>
+</div>
+</section>
+<!-- Ranking and Distribution -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+<!-- Ranking Class Card -->
+<div class="lg:col-span-4 glass-panel rounded-xl overflow-hidden flex flex-col border border-white/5">
+<div class="p-8 flex-1">
+<h3 class="text-xl font-bold font-headline mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">info</span>
+                        Class Hierarchy
+                    </h3>
+<p class="text-slate-400 leading-relaxed text-sm mb-6">
+                        The dataset utilizes a specialized 20-tier classification protocol (A-T). This ranking system determines semantic relevance where <strong class="text-primary">A</strong> represents peak performance and <strong class="text-tertiary">T</strong> represents the fundamental baseline metrics.
+                    </p>
+<div class="space-y-3">
+<div class="flex justify-between items-center p-3 bg-surface rounded-lg">
+<span class="font-label text-primary font-bold">Class A</span>
+<span class="text-xs text-slate-500 font-label">Top Performance</span>
+</div>
+<div class="flex justify-between items-center p-3 bg-surface/50 rounded-lg">
+<span class="font-label text-slate-400 font-bold">Class K</span>
+<span class="text-xs text-slate-500 font-label">Median Tier</span>
+</div>
+<div class="flex justify-between items-center p-3 bg-surface/30 rounded-lg">
+<span class="font-label text-tertiary/80 font-bold">Class T</span>
+<span class="text-xs text-slate-500 font-label">Bottom Baseline</span>
+</div>
+</div>
+</div>
+<div class="h-2 bg-gradient-to-r from-primary via-primary-container to-tertiary"></div>
+</div>
+<!-- Visualizations -->
+<div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Bar Chart -->
+<div class="glass-panel p-6 rounded-xl border border-white/5 flex flex-col h-full">
+<div class="flex justify-between items-center mb-6">
+<h4 class="text-sm font-bold font-headline uppercase tracking-tight">Class Distribution</h4>
+<span class="material-symbols-outlined text-slate-500 text-sm">more_vert</span>
+</div>
+<div class="flex-1 flex items-end gap-2 pb-2 h-48">
+<div class="w-full bg-primary/20 rounded-t-sm relative group h-[85%]">
+<div class="absolute inset-x-0 bottom-0 bg-primary h-[85%] rounded-t-sm group-hover:brightness-125 transition-all"></div>
+</div>
+<div class="w-full bg-primary/20 rounded-t-sm relative group h-[60%]">
+<div class="absolute inset-x-0 bottom-0 bg-primary h-[60%] rounded-t-sm group-hover:brightness-125 transition-all"></div>
+</div>
+<div class="w-full bg-primary/20 rounded-t-sm relative group h-[45%]">
+<div class="absolute inset-x-0 bottom-0 bg-primary h-[45%] rounded-t-sm group-hover:brightness-125 transition-all"></div>
+</div>
+<div class="w-full bg-primary/20 rounded-t-sm relative group h-[70%]">
+<div class="absolute inset-x-0 bottom-0 bg-primary h-[70%] rounded-t-sm group-hover:brightness-125 transition-all"></div>
+</div>
+<div class="w-full bg-primary/20 rounded-t-sm relative group h-[95%]">
+<div class="absolute inset-x-0 bottom-0 bg-primary h-[95%] rounded-t-sm group-hover:brightness-125 transition-all"></div>
+</div>
+<div class="w-full bg-primary/20 rounded-t-sm relative group h-[30%]">
+<div class="absolute inset-x-0 bottom-0 bg-primary h-[30%] rounded-t-sm group-hover:brightness-125 transition-all"></div>
+</div>
+</div>
+<div class="flex justify-between pt-2 border-t border-white/10 text-[10px] font-label text-slate-500">
+<span>A</span><span>E</span><span>J</span><span>O</span><span>T</span>
+</div>
+</div>
+<!-- Donut Chart -->
+<div class="glass-panel p-6 rounded-xl border border-white/5 flex flex-col h-full">
+<div class="flex justify-between items-center mb-6">
+<h4 class="text-sm font-bold font-headline uppercase tracking-tight">Percentage Share</h4>
+<span class="material-symbols-outlined text-slate-500 text-sm">refresh</span>
+</div>
+<div class="flex-1 flex items-center justify-center relative">
+<!-- Custom CSS Donut representation -->
+<div class="w-40 h-40 rounded-full border-[12px] border-surface-container flex items-center justify-center relative">
+<div class="absolute inset-0 w-full h-full rounded-full border-[12px] border-primary border-t-transparent border-r-transparent -rotate-45"></div>
+<div class="absolute inset-0 w-full h-full rounded-full border-[12px] border-tertiary border-l-transparent border-t-transparent border-b-transparent rotate-12"></div>
+<div class="text-center">
+<span class="block text-2xl font-black font-label text-on-surface">64%</span>
+<span class="text-[10px] text-slate-500 uppercase font-label">Primary</span>
+</div>
+</div>
+</div>
+<div class="mt-4 flex flex-wrap gap-4 justify-center">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-[10px] text-slate-400 uppercase font-label">Top Tier</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="text-[10px] text-slate-400 uppercase font-label">Secondary</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Data Preview Table -->
+<section class="glass-panel rounded-xl overflow-hidden border border-white/5">
+<div class="p-6 border-b border-white/5 flex justify-between items-center">
+<h3 class="text-lg font-bold font-headline">Dataset Preview (Head 10)</h3>
+<div class="flex gap-2">
+<button class="text-xs font-label font-bold text-primary hover:underline">Export CSV</button>
+<span class="text-slate-600">|</span>
+<button class="text-xs font-label font-bold text-primary hover:underline">Expand View</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-6 py-4 text-[10px] uppercase font-label text-slate-500 tracking-widest border-b border-white/5">ID</th>
+<th class="px-6 py-4 text-[10px] uppercase font-label text-slate-500 tracking-widest border-b border-white/5">Feature_01</th>
+<th class="px-6 py-4 text-[10px] uppercase font-label text-slate-500 tracking-widest border-b border-white/5">Score_Alpha</th>
+<th class="px-6 py-4 text-[10px] uppercase font-label text-slate-500 tracking-widest border-b border-white/5">Latency_ms</th>
+<th class="px-6 py-4 text-[10px] uppercase font-label text-slate-500 tracking-widest border-b border-white/5">Class</th>
+<th class="px-6 py-4 text-[10px] uppercase font-label text-slate-500 tracking-widest border-b border-white/5">Reliability</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5">
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="px-6 py-4 font-label text-xs text-slate-400">#0001</td>
+<td class="px-6 py-4 font-label text-xs">0.982</td>
+<td class="px-6 py-4 font-label text-xs">124.5</td>
+<td class="px-6 py-4 font-label text-xs">12ms</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary/10 text-primary border border-primary/20">A</span></td>
+<td class="px-6 py-4 font-label text-xs text-tertiary">99.8%</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="px-6 py-4 font-label text-xs text-slate-400">#0002</td>
+<td class="px-6 py-4 font-label text-xs">0.451</td>
+<td class="px-6 py-4 font-label text-xs">88.2</td>
+<td class="px-6 py-4 font-label text-xs">45ms</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-white/5 text-slate-400 border border-white/10">K</span></td>
+<td class="px-6 py-4 font-label text-xs text-tertiary">94.2%</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="px-6 py-4 font-label text-xs text-slate-400">#0003</td>
+<td class="px-6 py-4 font-label text-xs">0.112</td>
+<td class="px-6 py-4 font-label text-xs">12.4</td>
+<td class="px-6 py-4 font-label text-xs">102ms</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-tertiary/10 text-tertiary border border-tertiary/20">T</span></td>
+<td class="px-6 py-4 font-label text-xs text-slate-500">88.1%</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="px-6 py-4 font-label text-xs text-slate-400">#0004</td>
+<td class="px-6 py-4 font-label text-xs">0.765</td>
+<td class="px-6 py-4 font-label text-xs">110.1</td>
+<td class="px-6 py-4 font-label text-xs">18ms</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary/10 text-primary border border-primary/20">B</span></td>
+<td class="px-6 py-4 font-label text-xs text-tertiary">97.6%</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="px-6 py-4 font-label text-xs text-slate-400">#0005</td>
+<td class="px-6 py-4 font-label text-xs">0.899</td>
+<td class="px-6 py-4 font-label text-xs">142.9</td>
+<td class="px-6 py-4 font-label text-xs">14ms</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary/10 text-primary border border-primary/20">A</span></td>
+<td class="px-6 py-4 font-label text-xs text-tertiary">99.9%</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="px-6 py-4 font-label text-xs text-slate-400">#0006</td>
+<td class="px-6 py-4 font-label text-xs">0.321</td>
+<td class="px-6 py-4 font-label text-xs">64.5</td>
+<td class="px-6 py-4 font-label text-xs">52ms</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-white/5 text-slate-400 border border-white/10">L</span></td>
+<td class="px-6 py-4 font-label text-xs text-tertiary">92.1%</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="px-6 py-4 font-label text-xs text-slate-400">#0007</td>
+<td class="px-6 py-4 font-label text-xs">0.991</td>
+<td class="px-6 py-4 font-label text-xs">156.2</td>
+<td class="px-6 py-4 font-label text-xs">9ms</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary/10 text-primary border border-primary/20">A+</span></td>
+<td class="px-6 py-4 font-label text-xs text-tertiary">100%</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="px-6 py-4 font-label text-xs text-slate-400">#0008</td>
+<td class="px-6 py-4 font-label text-xs">0.554</td>
+<td class="px-6 py-4 font-label text-xs">92.3</td>
+<td class="px-6 py-4 font-label text-xs">38ms</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-white/5 text-slate-400 border border-white/10">J</span></td>
+<td class="px-6 py-4 font-label text-xs text-tertiary">95.5%</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="px-6 py-4 font-label text-xs text-slate-400">#0009</td>
+<td class="px-6 py-4 font-label text-xs">0.231</td>
+<td class="px-6 py-4 font-label text-xs">22.8</td>
+<td class="px-6 py-4 font-label text-xs">115ms</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-tertiary/10 text-tertiary border border-tertiary/20">R</span></td>
+<td class="px-6 py-4 font-label text-xs text-slate-500">85.4%</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="px-6 py-4 font-label text-xs text-slate-400">#0010</td>
+<td class="px-6 py-4 font-label text-xs">0.678</td>
+<td class="px-6 py-4 font-label text-xs">104.2</td>
+<td class="px-6 py-4 font-label text-xs">22ms</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary/10 text-primary border border-primary/20">C</span></td>
+<td class="px-6 py-4 font-label text-xs text-tertiary">96.8%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</body></html>
